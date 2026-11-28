@@ -19,12 +19,12 @@ export const CONFIG = Object.freeze({
   // The product sheet. Products, prices, stock and photos all come from here.
   priceSource: {
     // Google Sheet > File > Share > Publish to web > (Products tab) > CSV. Empty = use localCsv.
-    sheetCsvUrl: '',
+    sheetCsvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTInKgq1dW7TrYpy6o7HTEQxAu17UHHc_Q0e39H5QNYWXXDeuuNDXp4RncrPXv3Woi3ekIewrosgCc1/pub?gid=0&single=true&output=csv',
     // Bundled copy used when the sheet isn't set or can't be reached.
     localCsv: 'data/products.csv',
   },
   // Link the family uses to edit the sheet (shown on admin.html only).
-  sheetEditUrl: '',
+  sheetEditUrl: 'https://docs.google.com/spreadsheets/d/1Wcg5FocVdvHXpYP8r8e8MkXRdHoJQR0PGAE-jW3kFrs/edit', // only people it's shared with can edit
   // Shared Google Drive folder for new product photos (shown on admin.html only).
   photosFolderUrl: '',
 

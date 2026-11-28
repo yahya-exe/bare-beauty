@@ -129,7 +129,8 @@ export function buildCatalog(text) {
   for (const k of Object.keys(BRANDS)) delete BRANDS[k];
   const rows = parseCsv(text.replace(/^﻿/, ''));
   if (!rows.length) return Object.freeze([]);
-  const head = rows[0].map((h) => fold(h).replace(/[\s()]+/g, '_').replace(/_+$/, ''));
+  // Strip BOM / zero-width chars: an imported CSV can leave one stuck to the first header ("﻿id")
+  const head = rows[0].map((h) => fold(h.replace(/[﻿​-‍]/g, '')).replace(/[\s()]+/g, '_').replace(/_+$/, ''));
   const col = (...names) => head.findIndex((h) => names.includes(h));
   const C = {
     id: col('id'), brand: col('brand'), name: col('name', 'product'), size: col('size'), type: col('type'),
