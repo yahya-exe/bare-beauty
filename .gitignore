@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+
+# Source material with buying prices / profit — must never be published
+*.pdf
+*.xlsx
+*.xls
+source/
+
+# Tooling
+.venv/
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

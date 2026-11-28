@@ -1,0 +1,419 @@
+{
+  "_note": "Product content. Prices and availability live in data/prices.csv (or the Google Sheet set in assets/js/config.js). Never add buying price or profit here: this file is public.",
+  "products": [
+    {
+      "id": "arencia-vitamin-c-30",
+      "brand": "arencia",
+      "name": "Vitamin C Booster Shot",
+      "size": "30ml",
+      "type": "serum",
+      "concerns": ["dark-spots", "dullness"],
+      "images": ["arencia-vitamin-c-30-1", "arencia-vitamin-c-30-2"],
+      "featured": 1,
+      "ingredients": ["Vitamin C complex", "Glutathione"],
+      "desc": {
+        "en": "A lightweight vitamin C gel booster with glutathione that targets uneven, dull skin and brings back a fresh, even glow.",
+        "ar": "بوستر جل خفيف بفيتامين سي والجلوتاثيون، يستهدف البشرة الباهتة وغير المتجانسة ويعيد لها النضارة والإشراقة."
+      }
+    },
+    {
+      "id": "arencia-vitamin-c-10",
+      "brand": "arencia",
+      "name": "Vitamin C Booster Shot Mini",
+      "size": "10ml",
+      "type": "serum",
+      "concerns": ["dark-spots", "dullness"],
+      "images": ["arencia-vitamin-c-10-1"],
+      "ingredients": ["Vitamin C complex", "Glutathione"],
+      "desc": {
+        "en": "The travel-size Vitamin C Booster Shot — the perfect way to try it before going full size.",
+        "ar": "الحجم الصغير من فيتامين سي بوستر شوت — مثالي للسفر أو لتجربته قبل الحجم الكبير."
+      }
+    },
+    {
+      "id": "arencia-eraser-shot",
+      "brand": "arencia",
+      "name": "Eraser Shot Glycolic Acid Booster",
+      "size": "30ml",
+      "type": "serum",
+      "concerns": ["acne", "pores", "dullness"],
+      "images": ["arencia-eraser-shot-1", "arencia-eraser-shot-2"],
+      "ingredients": ["Glycolic acid (AHA)", "BHA"],
+      "desc": {
+        "en": "An AHA + BHA booster that gently resurfaces, helps control blemishes and smooths rough texture.",
+        "ar": "بوستر بأحماض AHA و BHA يقشّر بلطف، ويساعد على التحكم في الحبوب وتنعيم ملمس البشرة."
+      }
+    },
+    {
+      "id": "cosrx-salicylic-cleanser-150",
+      "brand": "cosrx",
+      "name": "Salicylic Acid Daily Gentle Cleanser",
+      "size": "150ml",
+      "type": "cleanser",
+      "concerns": ["acne", "pores"],
+      "images": ["cosrx-salicylic-cleanser-150-1"],
+      "ingredients": ["Salicylic acid (BHA)"],
+      "desc": {
+        "en": "A gentle daily foaming cleanser with salicylic acid that clears out pores and excess oil without stripping.",
+        "ar": "غسول رغوي يومي لطيف بحمض الساليسيليك، ينظف المسام ويزيل الزيوت الزائدة بدون ما ينشّف البشرة."
+      }
+    },
+    {
+      "id": "cosrx-salicylic-cleanser-50",
+      "brand": "cosrx",
+      "name": "Salicylic Acid Daily Gentle Cleanser",
+      "size": "50ml",
+      "type": "cleanser",
+      "concerns": ["acne", "pores"],
+      "images": ["cosrx-salicylic-cleanser-50-1"],
+      "ingredients": ["Salicylic acid (BHA)"],
+      "desc": {
+        "en": "The same gentle salicylic acid cleanser in a handy travel size.",
+        "ar": "نفس غسول حمض الساليسيليك اللطيف في حجم صغير مناسب للسفر."
+      }
+    },
+    {
+      "id": "cosrx-niacinamide-15",
+      "brand": "cosrx",
+      "name": "The Niacinamide 15 Serum",
+      "size": "20ml",
+      "type": "serum",
+      "concerns": ["acne", "pores", "dark-spots"],
+      "images": ["cosrx-niacinamide-15-1", "cosrx-niacinamide-15-2"],
+      "featured": 2,
+      "ingredients": ["Niacinamide 15%", "Acetyl glucosamine", "Zinc PCA"],
+      "desc": {
+        "en": "A high-strength niacinamide serum with zinc PCA that helps control oil, refine pores and fade post-blemish marks.",
+        "ar": "سيروم نياسيناميد بتركيز عالي مع الزنك، يساعد على التحكم في الدهون وتصغير المسام وتفتيح آثار الحبوب."
+      }
+    },
+    {
+      "id": "numbuzin-no9-eye-cream",
+      "brand": "numbuzin",
+      "name": "No.9 NAD+ Retinol + 50 Peptides Eye Cream",
+      "size": "10ml",
+      "type": "eye",
+      "concerns": ["anti-aging", "dark-circles"],
+      "images": ["numbuzin-no9-eye-cream-1", "numbuzin-no9-eye-cream-2"],
+      "featured": 6,
+      "ingredients": ["NAD+", "Retinol", "50 peptides", "Niacinamide"],
+      "desc": {
+        "en": "A firming eye cream with NAD+, retinol and peptides that targets fine lines, puffiness and dark circles.",
+        "ar": "كريم عين مشدّ بالـ NAD+ والريتينول والببتيدات، يستهدف الخطوط الرفيعة والانتفاخ والهالات السوداء."
+      }
+    },
+    {
+      "id": "numbuzin-no9-trial-kit",
+      "brand": "numbuzin",
+      "name": "No.9 NAD+ Retinol Trial Kit — Anti-Aging & Firming",
+      "size": "",
+      "type": "set",
+      "concerns": ["anti-aging"],
+      "images": ["numbuzin-no9-trial-kit-1", "numbuzin-no9-trial-kit-2"],
+      "ingredients": ["NAD+", "Retinol"],
+      "desc": {
+        "en": "A five-piece travel routine from the No.9 line for firmer, smoother, more radiant skin.",
+        "ar": "روتين من خمس قطع بحجم السفر من مجموعة No.9 لبشرة أكثر شدًّا ونعومة وإشراقًا."
+      }
+    },
+    {
+      "id": "marymay-glutathione-eye-set",
+      "brand": "marymay",
+      "name": "Glutathione Eye Cream Special Set",
+      "size": "",
+      "type": "eye",
+      "concerns": ["dark-circles", "dark-spots"],
+      "images": ["marymay-glutathione-eye-set-1"],
+      "ingredients": ["Glutathione"],
+      "desc": {
+        "en": "A brightening eye cream set with glutathione to help lift dullness and dark circles around the eyes.",
+        "ar": "مجموعة كريم عين مفتّح بالجلوتاثيون تساعد على تقليل الهالات والبهتان حول العين."
+      }
+    },
+    {
+      "id": "marymay-txa-eye-cream",
+      "brand": "marymay",
+      "name": "Tranexamic Acid + Glutathione Eye Cream",
+      "size": "12g",
+      "type": "eye",
+      "concerns": ["dark-circles", "dark-spots"],
+      "images": ["marymay-txa-eye-cream-1"],
+      "ingredients": ["Tranexamic acid", "Glutathione"],
+      "desc": {
+        "en": "A brightening eye cream with tranexamic acid and glutathione for tired-looking, darker under-eyes.",
+        "ar": "كريم عين مفتّح بحمض الترانيكساميك والجلوتاثيون للعين المرهقة والهالات الداكنة."
+      }
+    },
+    {
+      "id": "skin1004-ampoule-foam",
+      "brand": "skin1004",
+      "name": "Madagascar Centella Ampoule Foam",
+      "size": "125ml",
+      "type": "cleanser",
+      "concerns": ["redness", "dryness"],
+      "images": ["skin1004-ampoule-foam-1", "skin1004-ampoule-foam-2"],
+      "ingredients": ["Centella asiatica"],
+      "desc": {
+        "en": "A soft, creamy foam cleanser with centella that cleans gently and leaves sensitive skin calm and comfortable.",
+        "ar": "غسول رغوي كريمي بالسنتيلا، ينظف بلطف ويترك البشرة الحساسة هادئة ومرتاحة."
+      }
+    },
+    {
+      "id": "skin1004-cleansing-oil",
+      "brand": "skin1004",
+      "name": "Madagascar Centella Light Cleansing Oil",
+      "size": "200ml",
+      "type": "cleanser",
+      "concerns": ["pores", "redness"],
+      "images": ["skin1004-cleansing-oil-1"],
+      "featured": 8,
+      "ingredients": ["Centella asiatica"],
+      "desc": {
+        "en": "A light first-step cleansing oil that melts sunscreen, makeup and sebum, then rinses clean without residue.",
+        "ar": "زيت تنظيف خفيف كخطوة أولى، يذيب واقي الشمس والمكياج والدهون ويُشطف بسهولة بدون أي أثر."
+      }
+    },
+    {
+      "id": "skin1004-travel-kit",
+      "brand": "skin1004",
+      "name": "Madagascar Centella Travel Kit",
+      "size": "",
+      "type": "set",
+      "concerns": ["redness", "dryness"],
+      "images": ["skin1004-travel-kit-1"],
+      "ingredients": ["Centella asiatica"],
+      "desc": {
+        "en": "The best-loved Centella routine in travel sizes — a gentle way to try the whole line.",
+        "ar": "روتين السنتيلا الكامل بأحجام السفر — طريقة لطيفة لتجربة المجموعة كلها."
+      }
+    },
+    {
+      "id": "epii-double-up-ectoin",
+      "brand": "epii",
+      "name": "Double Up Cream Ectoin & Panthenol",
+      "size": "50ml",
+      "type": "moisturizer",
+      "concerns": ["dryness", "redness"],
+      "images": ["epii-double-up-ectoin-1", "epii-double-up-ectoin-2"],
+      "ingredients": ["Ectoin", "Panthenol"],
+      "desc": {
+        "en": "A barrier-loving cream with ectoin and panthenol that hydrates deeply and soothes stressed skin.",
+        "ar": "كريم مرطب بالإكتوين والبانثينول، يرطب بعمق ويهدّي البشرة المتعبة ويقوّي حاجزها."
+      }
+    },
+    {
+      "id": "epii-double-up-nad-txa",
+      "brand": "epii",
+      "name": "Double Up Cream NAD+ NMN & TXA",
+      "size": "50ml",
+      "type": "moisturizer",
+      "concerns": ["dark-spots", "anti-aging", "dullness"],
+      "images": ["epii-double-up-nad-txa-1"],
+      "ingredients": ["NAD+", "NMN", "Tranexamic acid", "Niacinamide"],
+      "desc": {
+        "en": "A glow-boosting cream pairing NAD+ and NMN with tranexamic acid to brighten tone and keep skin bouncy.",
+        "ar": "كريم للإشراقة يجمع الـ NAD+ و NMN مع حمض الترانيكساميك لتوحيد اللون وبشرة مشدودة ونضرة."
+      }
+    },
+    {
+      "id": "epii-hpr-pro-shot",
+      "brand": "epii",
+      "name": "HPR Pro Shot Triple Retinal Serum",
+      "size": "",
+      "type": "serum",
+      "concerns": ["anti-aging"],
+      "images": ["epii-hpr-pro-shot-1", "epii-hpr-pro-shot-2"],
+      "ingredients": ["HPR", "Retinal", "Retinol", "Ectoin", "Madecassoside"],
+      "desc": {
+        "en": "Three retinoids in one carefully balanced serum — more effective on fine lines, but gentle on the skin.",
+        "ar": "ثلاث أنواع ريتينويد في سيروم واحد متوازن — فعّال أكثر على الخطوط الرفيعة ولطيف على البشرة."
+      }
+    },
+    {
+      "id": "epii-vita-pro-shot",
+      "brand": "epii",
+      "name": "Advanced Vita Pro Shot Vitamin C Serum",
+      "size": "20ml",
+      "type": "serum",
+      "concerns": ["dullness", "dark-spots"],
+      "images": ["epii-vita-pro-shot-1"],
+      "ingredients": ["Vitamin C"],
+      "desc": {
+        "en": "A vitamin C serum shot for a brighter, more even-looking complexion.",
+        "ar": "سيروم فيتامين سي مركّز لبشرة أكثر إشراقًا ولون موحّد."
+      }
+    },
+    {
+      "id": "celimax-retinal-shot",
+      "brand": "celimax",
+      "name": "Retinal Shot Tightening Booster",
+      "size": "15ml",
+      "type": "serum",
+      "concerns": ["anti-aging"],
+      "images": ["celimax-retinal-shot-1", "celimax-retinal-shot-2"],
+      "ingredients": ["Nano retinal 0.1%", "Panthenol 1%", "Matrixyl 3000 3%"],
+      "desc": {
+        "en": "A firming booster with nano-sized retinal and peptides for smoother, tighter-looking skin.",
+        "ar": "بوستر مشدّ بالريتينال النانو والببتيدات لبشرة أنعم وأكثر شدًّا."
+      }
+    },
+    {
+      "id": "anua-azelaic-10",
+      "brand": "anua",
+      "name": "Azelaic Acid 10+ Hyaluron Redness Soothing Serum",
+      "size": "30ml",
+      "type": "serum",
+      "concerns": ["redness", "acne"],
+      "images": ["anua-azelaic-10-1", "anua-azelaic-10-2"],
+      "featured": 3,
+      "ingredients": ["Azelaic acid 10%", "Hyaluronic acid"],
+      "desc": {
+        "en": "A calming azelaic acid serum with hyaluronic acid that helps reduce redness and visible blemishes.",
+        "ar": "سيروم مهدّئ بحمض الأزيليك والهيالورونيك، يساعد على تقليل الاحمرار والحبوب الظاهرة."
+      }
+    },
+    {
+      "id": "purito-azelaic-10",
+      "brand": "purito",
+      "name": "Azelaic Acid 10 Kojic Tea Tree Serum",
+      "size": "30ml",
+      "type": "serum",
+      "concerns": ["acne", "dark-spots"],
+      "images": ["purito-azelaic-10-1", "purito-azelaic-10-2"],
+      "ingredients": ["Azelaic acid 10%", "Kojic acid", "Tea tree 10%"],
+      "desc": {
+        "en": "A clarifying serum with azelaic acid, kojic acid and tea tree for blemishes and the marks they leave behind.",
+        "ar": "سيروم منقّي بحمض الأزيليك والكوجيك وشجرة الشاي للحبوب والآثار اللي بتسيبها."
+      }
+    },
+    {
+      "id": "dr-althea-345",
+      "brand": "dralthea",
+      "name": "345 Relief Cream",
+      "size": "50ml",
+      "type": "moisturizer",
+      "concerns": ["redness", "dryness", "acne"],
+      "images": ["dr-althea-345-1", "dr-althea-345-2"],
+      "featured": 5,
+      "ingredients": [],
+      "desc": {
+        "en": "A soothing daily cream that calms irritated, blemish-prone skin and restores comfort.",
+        "ar": "كريم يومي مهدّئ للبشرة المتهيجة والمعرّضة للحبوب، يرجّع لها الراحة والتوازن."
+      }
+    },
+    {
+      "id": "axis-y-txa-cream",
+      "brand": "axisy",
+      "name": "TXA 2.5% Intensive Brightening Cream",
+      "size": "50ml",
+      "type": "moisturizer",
+      "concerns": ["dark-spots", "dullness"],
+      "images": ["axis-y-txa-cream-1"],
+      "ingredients": ["Tranexamic acid 2.5%"],
+      "desc": {
+        "en": "A brightening cream with 2.5% tranexamic acid that targets stubborn dark spots and uneven tone.",
+        "ar": "كريم تفتيح بحمض الترانيكساميك 2.5% يستهدف البقع الداكنة العنيدة وعدم توحّد اللون."
+      }
+    },
+    {
+      "id": "jumiso-blackhead-kit",
+      "brand": "jumiso",
+      "name": "Blackhead Melting Softener & Cotton Pad Special Kit",
+      "size": "",
+      "type": "set",
+      "concerns": ["pores"],
+      "images": ["jumiso-blackhead-kit-1"],
+      "ingredients": [],
+      "desc": {
+        "en": "A softener that loosens blackheads and sebum plugs, with cotton pads and swabs to lift them away gently.",
+        "ar": "مُليّن يفكّك الرؤوس السوداء والدهون المتراكمة، مع قطن وأعواد لإزالتها بلطف."
+      }
+    },
+    {
+      "id": "medicube-kojic-toner",
+      "brand": "medicube",
+      "name": "Kojic Acid Turmeric Resurfacing Toner",
+      "size": "250ml",
+      "type": "toner",
+      "concerns": ["dark-spots", "dullness"],
+      "images": ["medicube-kojic-toner-1", "medicube-kojic-toner-2"],
+      "featured": 7,
+      "ingredients": ["Kojic acid", "Turmeric"],
+      "desc": {
+        "en": "An exfoliating toner with kojic acid and turmeric that brightens, targets dark spots and refines texture.",
+        "ar": "تونر مقشّر بحمض الكوجيك والكركم، يفتّح البشرة ويستهدف البقع الداكنة وينعّم ملمسها."
+      }
+    },
+    {
+      "id": "farmstay-sun-cream",
+      "brand": "farmstay",
+      "name": "Oil-Free UV Defence Sun Cream SPF50+ PA+++",
+      "size": "70ml",
+      "type": "sun",
+      "concerns": ["sun"],
+      "images": ["farmstay-sun-cream-1"],
+      "ingredients": [],
+      "desc": {
+        "en": "An oil-free, high-protection sun cream that shields against UVA and UVB for everyday wear.",
+        "ar": "واقي شمس خالي من الزيوت بحماية عالية من أشعة UVA و UVB للاستخدام اليومي."
+      }
+    },
+    {
+      "id": "iunik-beta-glucan",
+      "brand": "iunik",
+      "name": "Beta-Glucan Power Moisture Serum",
+      "size": "50ml",
+      "type": "serum",
+      "concerns": ["dryness"],
+      "images": ["iunik-beta-glucan-1"],
+      "ingredients": ["Beta-glucan"],
+      "desc": {
+        "en": "A light, watery serum with beta-glucan that floods thirsty skin with long-lasting moisture.",
+        "ar": "سيروم مائي خفيف بالبيتا جلوكان، يمدّ البشرة العطشانة بترطيب يدوم طويلًا."
+      }
+    },
+    {
+      "id": "tirtir-milk-toner",
+      "brand": "tirtir",
+      "name": "Milk Skin Toner",
+      "size": "150ml",
+      "type": "toner",
+      "concerns": ["dryness", "dullness"],
+      "images": ["tirtir-milk-toner-1"],
+      "featured": 4,
+      "ingredients": [],
+      "desc": {
+        "en": "A milky, nourishing toner that hydrates and leaves skin soft with a healthy, dewy glow.",
+        "ar": "تونر حليبي مغذّي، يرطب البشرة ويخليها ناعمة بإشراقة صحية ولمعة ندية."
+      }
+    },
+    {
+      "id": "fino-hair-mask",
+      "brand": "fino",
+      "name": "Premium Touch Hair Mask",
+      "size": "230g",
+      "type": "hair",
+      "concerns": ["hair"],
+      "images": ["fino-hair-mask-1"],
+      "ingredients": ["Royal jelly", "Amino acids"],
+      "desc": {
+        "en": "The cult Japanese repair mask that leaves dry, damaged hair silky, smooth and easy to manage.",
+        "ar": "ماسك الشعر الياباني الشهير، يرجّع للشعر الجاف والتالف نعومته ولمعانه وسهولة تسريحه."
+      }
+    },
+    {
+      "id": "fino-hair-oil",
+      "brand": "fino",
+      "name": "Premium Touch Hair Oil",
+      "size": "70ml",
+      "type": "hair",
+      "concerns": ["hair"],
+      "images": ["fino-hair-oil-1"],
+      "ingredients": [],
+      "desc": {
+        "en": "A lightweight finishing oil that tames frizz and adds shine without weighing hair down.",
+        "ar": "زيت خفيف للشعر يسيطر على الهيشان ويدّي لمعان بدون ما يتقّل الشعر."
+      }
+    }
+  ]
+}

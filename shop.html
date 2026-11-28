@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Shop all — Bare Beauty</title>
+  <meta name="description" content="Shop Korean and Japanese skincare by concern, brand or type. Order on WhatsApp.">
+  <meta name="theme-color" content="#f8f2ee">
+  <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Jost:wght@300;400;500&amp;family=Tajawal:wght@300;400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/boot.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-page="shop">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head container">
+      <p class="eyebrow">Bare Beauty</p>
+      <h1 id="shop-title" class="page-title" data-i18n="shop.title">Shop all</h1>
+      <p id="shop-sub" class="muted" data-i18n="shop.sub">Everything we stock, in one place.</p>
+    </section>
+
+    <div class="chips-wrap">
+      <div id="concern-chips" class="chips container" role="group" data-i18n-attr="aria-label:shop.concern" aria-label="Concern"></div>
+    </div>
+
+    <div class="shop-toolbar container">
+      <button id="filter-btn" class="btn btn-outline btn-sm filter-btn" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
+        <span data-i18n="shop.filter">Filter</span><span class="filter-n"></span>
+      </button>
+      <form class="search" role="search" action="#">
+        <label class="sr-only" for="shop-search" data-i18n="shop.searchLabel">Search</label>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Z"/><path d="m21 21-5.2-5.2"/></svg>
+        <input id="shop-search" type="search" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="search" data-i18n-attr="placeholder:shop.search" placeholder="Search products or brands">
+      </form>
+      <label class="sort">
+        <span class="sort-label" data-i18n="shop.sort">Sort</span>
+        <select id="shop-sort">
+          <option value="featured" data-i18n="shop.sort.featured">Featured</option>
+          <option value="priceAsc" data-i18n="shop.sort.priceAsc">Price: low to high</option>
+          <option value="priceDesc" data-i18n="shop.sort.priceDesc">Price: high to low</option>
+          <option value="name" data-i18n="shop.sort.name">Name: A–Z</option>
+          <option value="brand" data-i18n="shop.sort.brand">Brand: A–Z</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="shop-layout container">
+      <aside id="shop-side" class="shop-side" data-i18n-attr="aria-label:shop.filters" aria-label="Filters"></aside>
+      <div class="shop-main">
+        <div class="shop-meta">
+          <p id="shop-count" class="muted" aria-live="polite"></p>
+          <div id="active-filters" class="active-filters" hidden></div>
+        </div>
+        <div id="shop-grid" class="grid" data-catalog-host></div>
+      </div>
+    </div>
+
+    <dialog id="filter-sheet" class="sheet filter-sheet" aria-labelledby="filter-title">
+      <div class="sheet-head">
+        <h2 id="filter-title" data-i18n="shop.filters">Filters</h2>
+        <button class="icon-btn" type="button" data-close data-i18n-attr="aria-label:nav.close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+      </div>
+      <div class="sheet-body"></div>
+      <div class="sheet-foot">
+        <button class="link-btn" type="button" data-clear data-i18n="shop.clear">Clear all</button>
+        <button class="btn btn-dark" type="button" data-apply></button>
+      </div>
+    </dialog>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <noscript><p class="container">Please enable JavaScript to browse products and order.</p></noscript>
+</body>
+</html>
