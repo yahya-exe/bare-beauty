@@ -24,9 +24,17 @@ function read() {
   }
 }
 
-function clampQty(q) {
+// Per-product caps (stock), set once the catalogue loads; the global max applies until then.
+const limits = new Map();
+export function setLimits(catalog) {
+  limits.clear();
+  catalog.forEach((p) => limits.set(p.id, p.limit));
+}
+export const limitOf = (id) => Math.min(CONFIG.maxQtyPerItem, limits.has(id) ? limits.get(id) : CONFIG.maxQtyPerItem);
+
+function clampQty(q, id) {
   const n = Math.floor(Number(q));
-  return Number.isFinite(n) ? Math.max(0, Math.min(CONFIG.maxQtyPerItem, n)) : 0;
+  return Number.isFinite(n) ? Math.max(0, Math.min(limitOf(id), n)) : 0;
 }
 
 function save() {
@@ -50,7 +58,7 @@ export function add(id, qty = 1) {
 }
 
 export function setQty(id, qty) {
-  const q = clampQty(qty);
+  const q = clampQty(qty, id);
   const idx = items.findIndex((i) => i.id === id);
   if (q === 0) { if (idx >= 0) items.splice(idx, 1); }
   else if (idx >= 0) items[idx] = { id, qty: q };
@@ -61,13 +69,19 @@ export function setQty(id, qty) {
 export const remove = (id) => setQty(id, 0);
 export function clear() { items = []; save(); }
 
-// Drops items that no longer exist or are sold out. Returns how many were removed.
+// Drops items that no longer exist or are sold out, and trims quantities above current
+// stock. Returns how many lines were removed or reduced.
 export function prune(catalog) {
   const ok = new Map(catalog.map((p) => [p.id, p]));
-  const before = items.length;
-  items = items.filter((i) => ok.has(i.id) && ok.get(i.id).available);
-  if (items.length !== before) save();
-  return before - items.length;
+  let changed = 0;
+  items = items.flatMap((i) => {
+    const p = ok.get(i.id);
+    if (!p || !p.available) { changed++; return []; }
+    if (i.qty > p.limit) { changed++; return [{ id: i.id, qty: p.limit }]; }
+    return [i];
+  });
+  if (changed) save();
+  return changed;
 }
 
 // Joins the list with the catalogue. Prices always come from the catalogue, never from storage.

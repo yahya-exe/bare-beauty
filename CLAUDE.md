@@ -13,7 +13,11 @@ sister. Ordering is a WhatsApp message, not a checkout. Also a portfolio/sales d
 ## Rules for this repo
 
 - Public data only. The source price sheet has buying price/profit — never commit it
-  (`*.pdf`, `*.xlsx` are gitignored). `data/prices.csv` holds selling price only.
+  (`*.pdf`, `*.xlsx` are gitignored). The product sheet (Google Sheet, published as CSV;
+  bundled fallback `data/products.csv`) holds selling price + stock only.
+- The sheet is edited by non-technical people: `catalog.js` must tolerate messy cells and
+  report problems via `getIssues()` (shown on admin.html) rather than crash or drop silently.
+  Photos may only come from bundled files or Google Drive/lh3 links (CSP `img-src`).
 - Never build DOM from strings: use `h()` from `assets/js/ui.js` (textContent only). CSP has
   no `'unsafe-inline'` — no inline scripts, styles or `style=""` attributes; set styles via CSSOM.
 - All copy goes through `assets/js/i18n.js` (`en` and `ar` must stay in sync). Arabic copy

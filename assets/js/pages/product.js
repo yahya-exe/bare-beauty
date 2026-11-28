@@ -1,9 +1,8 @@
 // Product page: swipeable gallery, details, quantity, add-to-order / order-now, related products.
-import { CONFIG } from '../config.js';
-import { concernById, typeById, imgUrl, imgUrlSm } from '../catalog.js';
+import { concernById, typeById } from '../catalog.js';
 import { L, t, formatPrice } from '../i18n.js';
 import * as order from '../order.js';
-import { h, icon, productCard, reveal, syncAddButtons, flyToBag, toast, reducedMotion, page } from '../ui.js';
+import { h, icon, productCard, reveal, syncAddButtons, flyToBag, toast, reducedMotion, page, stockBadge } from '../ui.js';
 
 let catalog = [];
 let product = null;
@@ -13,7 +12,7 @@ export function init(c) {
   catalog = c;
   const id = new URLSearchParams(location.search).get('id') || '';
   product = catalog.find((p) => p.id === id) || null; // lookup only — the raw id is never rendered
-  qty = Math.max(1, order.qtyOf(product?.id) || 1);
+  qty = Math.max(1, Math.min(product?.limit || 1, order.qtyOf(product?.id) || 1)); // never above stock
   render();
   document.addEventListener('langchange', render);
   order.subscribe(() => { if (product) renderBuy(); });
@@ -46,9 +45,11 @@ function render() {
         h('a', { class: 'product-brand', href: page('shop', { brand: p.brand }), text: p.brandName }),
         h('h1', { class: 'product-name', text: p.name }),
         h('p', { class: 'product-meta muted', text: [p.size, type && L(type.one)].filter(Boolean).join(' · ') }),
-        h('p', { class: 'product-price tnum', text: p.price == null ? t('card.priceOnRequest') : formatPrice(p.price) }),
-        h('p', { class: 'product-desc', text: L(p.desc) }),
-        h('div', { class: 'product-concerns' },
+        h('div', { class: 'product-price-row' },
+          h('p', { class: 'product-price tnum', text: p.price == null ? t('card.priceOnRequest') : formatPrice(p.price) }),
+          stockBadge(p, 'badge-inline')),
+        L(p.desc) ? h('p', { class: 'product-desc', text: L(p.desc) }) : null,
+        !p.concerns.length ? null : h('div', { class: 'product-concerns' },
           h('p', { class: 'eyebrow-sm', text: t('product.goodFor') }),
           h('div', { class: 'tag-row' }, p.concerns.map((id) => {
             const c = concernById(id);
@@ -75,18 +76,18 @@ function accordion(title, body, open = false) {
 
 /* ---------- gallery ---------- */
 function gallery(p) {
-  const n = p.images.length;
+  const n = p.photos.length;
   return h('div', { class: 'gallery' },
     h('div', { class: 'gallery-track', tabindex: '0', 'aria-label': p.name },
-      p.images.map((name, i) => h('figure', { class: 'gallery-slide' },
+      p.photos.map((ph, i) => h('figure', { class: 'gallery-slide' },
         h('img', {
-          class: i === 0 ? 'vt-hero-target' : null, src: imgUrl(name), srcset: `${imgUrlSm(name)} 520w, ${imgUrl(name)} 1100w`,
+          class: i === 0 ? 'vt-hero-target' : null, src: ph.src, srcset: `${ph.sm} 520w, ${ph.src} 1100w`,
           sizes: '(min-width: 900px) 50vw, 100vw', alt: n > 1 ? `${p.brandName} ${p.name} — ${t('product.photo', { i: i + 1, n })}` : `${p.brandName} ${p.name}`,
           loading: i === 0 ? 'eager' : 'lazy', fetchpriority: i === 0 ? 'high' : null, decoding: 'async', width: 1100, height: 1375,
         })))),
-    n > 1 ? h('div', { class: 'gallery-thumbs' }, p.images.map((name, i) => h('button', {
+    n > 1 ? h('div', { class: 'gallery-thumbs' }, p.photos.map((ph, i) => h('button', {
       class: 'gallery-thumb', type: 'button', 'aria-label': t('product.photo', { i: i + 1, n }), 'aria-current': i === 0 ? 'true' : 'false', dataset: { i: String(i) },
-    }, h('img', { src: imgUrlSm(name), alt: '', width: 80, height: 100, loading: 'lazy' })))) : null);
+    }, h('img', { src: ph.sm, alt: '', width: 80, height: 100, loading: 'lazy' })))) : null);
 }
 
 // Thumbnails/dots follow the swipe position, and clicking one scrolls to that slide.
@@ -120,7 +121,7 @@ function renderBuy() {
   const stepperEl = h('div', { class: 'stepper stepper-lg', role: 'group', 'aria-label': t('product.qty') },
     h('button', { type: 'button', 'aria-label': t('product.decrease'), disabled: qty <= 1, onclick: () => { qty = Math.max(1, qty - 1); renderBuy(); } }, icon('minus')),
     h('output', { class: 'tnum', 'aria-live': 'polite', text: String(qty) }),
-    h('button', { type: 'button', 'aria-label': t('product.increase'), disabled: qty >= CONFIG.maxQtyPerItem, onclick: () => { qty = Math.min(CONFIG.maxQtyPerItem, qty + 1); renderBuy(); } }, icon('plus')));
+    h('button', { type: 'button', 'aria-label': t('product.increase'), disabled: qty >= p.limit, onclick: () => { qty = Math.min(p.limit, qty + 1); renderBuy(); } }, icon('plus')));
 
   const same = inOrder === qty;
   box.replaceChildren(

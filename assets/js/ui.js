@@ -1,7 +1,7 @@
 // Shared UI: DOM helper, icons, site shell (header/menu/footer/order drawer), cards, toasts and motion.
 import { CONFIG } from './config.js';
 import { t, L, tCount, getLang, setLang, formatPrice, applyI18n } from './i18n.js';
-import { CONCERNS, TYPES, BRANDS, imgUrl, imgUrlSm, typeById } from './catalog.js';
+import { CONCERNS, TYPES, BRANDS, imgUrlSm, typeById } from './catalog.js';
 import * as order from './order.js';
 
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -99,14 +99,15 @@ export function reveal(root = document) {
 const page = (name, query) => `${name}.html${query ? '?' + new URLSearchParams(query) : ''}`;
 
 let catalogRef = [];
-// Called once products load: the bag total and drawer need prices to render.
-export const setCatalog = (c) => { catalogRef = c; updateBag(); renderDrawer(); };
+let buildShell = () => {};
+// Called once products load: brands (for the menus), prices and stock come from the sheet.
+export const setCatalog = (c) => { catalogRef = c; order.setLimits(c); buildShell(); renderDrawer(); };
 
 // Builds the header/menu/footer/drawer once and keeps their labels in sync with the language.
 export function renderShell() {
   const headerHost = document.getElementById('site-header');
   const footerHost = document.getElementById('site-footer');
-  const build = () => {
+  const build = buildShell = () => {
     headerHost?.replaceChildren(...buildHeader());
     footerHost?.replaceChildren(buildFooter());
     document.getElementById('menu-dialog')?.remove();
@@ -282,7 +283,7 @@ function renderDrawer() {
   drawerFoot.hidden = false;
   const list = h('ul', { class: 'order-lines' }, ls.map(({ product: p, qty, subtotal }) =>
     h('li', { class: 'order-line', dataset: { id: p.id } },
-      h('a', { class: 'order-line-img', href: page('product', { id: p.id }) }, h('img', { src: imgUrlSm(p.images[0]), alt: '', width: 72, height: 90, loading: 'lazy' })),
+      h('a', { class: 'order-line-img', href: page('product', { id: p.id }) }, h('img', { src: p.photos[0].sm, alt: '', width: 72, height: 90, loading: 'lazy' })),
       h('div', { class: 'order-line-info' },
         h('p', { class: 'eyebrow-sm', text: p.brandName }),
         h('a', { class: 'order-line-name', href: page('product', { id: p.id }), text: p.name }),
@@ -397,14 +398,14 @@ function buildFooter() {
 export function productCard(p, { eager = false } = {}) {
   const href = page('product', { id: p.id });
   const type = typeById(p.type);
+  const [p1, p2] = p.photos;
   const img = h('img', {
-    class: 'card-img', src: imgUrlSm(p.images[0]), srcset: `${imgUrlSm(p.images[0])} 520w, ${imgUrl(p.images[0])} 1100w`,
+    class: 'card-img', src: p1.sm, srcset: `${p1.sm} 520w, ${p1.src} 1100w`,
     sizes: '(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw', alt: `${p.brandName} ${p.name}`,
     loading: eager ? 'eager' : 'lazy', decoding: 'async', width: 520, height: 650,
   });
-  const alt = p.images[1] ? h('img', { class: 'card-img card-img-alt', src: imgUrlSm(p.images[1]), alt: '', loading: 'lazy', decoding: 'async', width: 520, height: 650 }) : null;
-  const media = h('a', { class: 'card-media', href, tabindex: '-1', 'aria-hidden': 'true', onclick: () => tagTransition(img) }, img, alt,
-    !p.available ? h('span', { class: 'badge badge-out', text: t('card.soldOut') }) : null);
+  const alt = p2 ? h('img', { class: 'card-img card-img-alt', src: p2.sm, alt: '', loading: 'lazy', decoding: 'async', width: 520, height: 650 }) : null;
+  const media = h('a', { class: 'card-media', href, tabindex: '-1', 'aria-hidden': 'true', onclick: () => tagTransition(img) }, img, alt, stockBadge(p));
   return h('article', { class: 'card', dataset: { id: p.id } },
     media,
     h('div', { class: 'card-body' },
@@ -417,6 +418,13 @@ export function productCard(p, { eager = false } = {}) {
 }
 
 const productById = (id) => catalogRef.find((p) => p.id === id);
+
+// "Sold out" at 0 stock, "Only N left" at or below CONFIG.lowStockAt; nothing when stock isn't tracked.
+export function stockBadge(p, cls = '') {
+  if (!p.available) return h('span', { class: `badge badge-out ${cls}`, text: t('card.soldOut') });
+  if (p.stock != null && p.stock <= CONFIG.lowStockAt) return h('span', { class: `badge badge-low ${cls}`, text: t('card.onlyLeft', { n: p.stock }) });
+  return null;
+}
 
 // Either an "Add" button or, once in the order, a − qty + stepper.
 function cardCta(p) {
@@ -438,7 +446,7 @@ export function stepper(p, qty, size = '') {
   return h('div', { class: `stepper ${size ? 'stepper-' + size : ''}`, role: 'group', 'aria-label': `${t('product.qty')}: ${p.name}` },
     h('button', { type: 'button', 'aria-label': t('product.decrease'), onclick: () => order.setQty(p.id, qty - 1) }, icon('minus')),
     h('output', { class: 'tnum', 'aria-live': 'polite', text: String(qty) }),
-    h('button', { type: 'button', 'aria-label': t('product.increase'), disabled: qty >= CONFIG.maxQtyPerItem, onclick: () => order.setQty(p.id, qty + 1) }, icon('plus')));
+    h('button', { type: 'button', 'aria-label': t('product.increase'), disabled: qty >= p.limit, onclick: () => order.setQty(p.id, qty + 1) }, icon('plus')));
 }
 
 // Re-renders every card's add/stepper control after the order changes.

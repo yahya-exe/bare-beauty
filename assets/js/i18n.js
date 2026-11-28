@@ -26,7 +26,7 @@ const STR = {
     'home.tiktokTitle': 'Routines, reviews & new arrivals', 'home.tiktokSub': 'Follow us on TikTok',
     'home.productsCount': '{n} products', 'home.productsCountOne': '1 product',
 
-    'card.add': 'Add', 'card.added': 'Added', 'card.soldOut': 'Sold out', 'card.priceOnRequest': 'Ask for price',
+    'card.add': 'Add', 'card.added': 'Added', 'card.soldOut': 'Sold out', 'card.onlyLeft': 'Only {n} left', 'card.priceOnRequest': 'Ask for price',
     'card.addAria': 'Add {name} to your order', 'card.inOrder': 'In your order',
 
     'shop.title': 'Shop all', 'shop.sub': 'Everything we stock, in one place.',
@@ -126,7 +126,7 @@ const STR = {
     'home.tiktokTitle': 'روتينات، تجارب ووصل حديثًا', 'home.tiktokSub': 'تابعينا على تيك توك',
     'home.productsCount': '{n} منتج', 'home.productsCountOne': 'منتج واحد',
 
-    'card.add': 'إضافة', 'card.added': 'اتضاف', 'card.soldOut': 'نفد', 'card.priceOnRequest': 'اسألي عن السعر',
+    'card.add': 'إضافة', 'card.added': 'اتضاف', 'card.soldOut': 'نفد', 'card.onlyLeft': 'باقي {n} بس', 'card.priceOnRequest': 'اسألي عن السعر',
     'card.addAria': 'أضيفي {name} لطلبك', 'card.inOrder': 'في طلبك',
 
     'shop.title': 'كل المنتجات', 'shop.sub': 'كل اللي عندنا في مكان واحد.',

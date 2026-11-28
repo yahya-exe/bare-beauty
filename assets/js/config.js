@@ -1,13 +1,11 @@
-// Site settings — the only file that needs editing for contact details or the price sheet.
+// Site settings — the only file that needs editing for contact details or the product sheet.
 export const CONFIG = Object.freeze({
   brandName: 'Bare Beauty',
 
-  // WhatsApp number in international format, digits only (Egypt = 20, drop the leading 0):
-  // e.g. 01012345678 -> '201012345678'. When set, orders open WhatsApp with the message
-  // already typed. When empty, the order is copied to the clipboard and the business
-  // link below is opened instead (that link type cannot carry a pre-typed message).
+  // WhatsApp number in international format, digits only (Egypt = 20, drop the leading 0).
+  // Orders open WhatsApp with the whole message already typed.
   whatsappNumber: '201043818101',
-  whatsappLink: 'https://api.whatsapp.com/message/SA3EHVKOYIDTO1?autoload=1&app_absent=0',
+  whatsappLink: 'https://api.whatsapp.com/message/SA3EHVKOYIDTO1?autoload=1&app_absent=0', // fallback if the number is removed
 
   social: {
     tiktok: 'https://www.tiktok.com/@shopbarebeauty',
@@ -18,14 +16,21 @@ export const CONFIG = Object.freeze({
 
   city: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
 
-  // Where prices come from. Leave sheetCsvUrl empty to use data/prices.csv in the site.
-  // To let the shop edit prices live: put the prices in a Google Sheet, then
-  // File > Share > Publish to web > CSV, and paste that link here.
+  // The product sheet. Products, prices, stock and photos all come from here.
   priceSource: {
+    // Google Sheet > File > Share > Publish to web > (Products tab) > CSV. Empty = use localCsv.
     sheetCsvUrl: '',
-    localCsv: 'data/prices.csv',
+    // Bundled copy used when the sheet isn't set or can't be reached.
+    localCsv: 'data/products.csv',
   },
+  // Link the family uses to edit the sheet (shown on admin.html only).
+  sheetEditUrl: '',
+  // Shared Google Drive folder for new product photos (shown on admin.html only).
+  photosFolderUrl: '',
 
-  // Upper bound for any one item in the order list (stops silly or tampered quantities)
+  // Show "Only N left" when stock is at or below this number.
+  lowStockAt: 2,
+
+  // Upper bound for any one item in the order list, even when stock is higher.
   maxQtyPerItem: 20,
 });

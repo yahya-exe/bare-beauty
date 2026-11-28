@@ -8,6 +8,7 @@ const PAGES = {
   home: () => import('./pages/home.js'),
   shop: () => import('./pages/shop.js'),
   product: () => import('./pages/product.js'),
+  admin: () => import('./pages/admin.js'),
 };
 
 // Static pages link to WhatsApp via [data-wa]; point them at the configured chat.
@@ -50,7 +51,7 @@ async function start() {
   reveal();
 }
 
-// Friendly fallback when products.json can't be fetched (offline, or opened as a file://).
+// Friendly fallback when the product sheet can't be fetched (offline, or opened as a file://).
 function showLoadError() {
   const host = document.querySelector('[data-catalog-host]');
   if (!host) return;

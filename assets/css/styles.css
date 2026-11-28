@@ -469,6 +469,9 @@ html:not(.js) [data-reveal] { opacity: 1; transform: none; }
 }
 .badge { position: absolute; z-index: 2; inset-inline-start: 10px; top: 10px; padding: 4px 10px; border-radius: 999px; font-size: .72rem; font-weight: 500; background: var(--surface); }
 .badge-out { color: var(--danger); }
+.badge-low { color: var(--brown); background: var(--blush); }
+.badge-inline { position: static; display: inline-block; vertical-align: middle; }
+.product-price-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .badge-lg { position: static; display: inline-block; font-size: .85rem; margin-bottom: 12px; }
 .card-body { display: flex; flex-direction: column; flex: 1; padding-top: 12px; }
 .card-brand { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
@@ -701,6 +704,39 @@ a.contact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 
 .notfound { min-height: 60vh; display: grid; place-content: center; justify-items: center; text-align: center; gap: 14px; padding-block: 64px; }
 .notfound img { width: 140px; animation: float 6s var(--ease-in-out) infinite; }
+
+/* ---------- Admin (admin.html) ---------- */
+.admin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 96px; } /* minmax: the wide table must scroll, not stretch the page */
+.admin-status { display: grid; gap: 14px; }
+.admin-source { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.admin-dot { width: 12px; height: 12px; flex: none; border-radius: 50%; background: #c9a227; box-shadow: 0 0 0 5px rgb(201 162 39 / .18); }
+.admin-source.is-live .admin-dot { background: var(--wa); box-shadow: 0 0 0 5px rgb(36 112 79 / .18); animation: pulse 2.4s var(--ease-in-out) infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 9px rgb(36 112 79 / .05); } }
+.admin-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.admin-stat { display: grid; gap: 2px; padding: 16px 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.admin-stat strong { font-family: var(--serif); font-size: 2.2rem; font-weight: 500; line-height: 1; color: var(--brown); }
+.admin-stat span { font-size: .82rem; color: var(--muted); }
+.admin-stat.is-bad strong { color: var(--danger); }
+@media (min-width: 800px) { .admin-stats { grid-template-columns: repeat(4, 1fr); } }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn.is-disabled { opacity: .45; cursor: not-allowed; }
+.admin-card { padding: 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.admin-card h2 { font-size: 1.7rem; margin-bottom: 12px; }
+.admin-ok { display: flex; align-items: center; gap: 10px; color: var(--wa); }
+.admin-gap { margin-top: 14px; }
+.admin-issues { display: grid; gap: 8px; }
+.issue { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--bg); border-inline-start: 3px solid var(--line); }
+.issue-error { border-color: var(--danger); background: #f9ece8; }
+.issue-warn { border-color: #c9a227; }
+.issue-row { flex: none; font-size: .75rem; font-weight: 500; padding: 3px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.admin-howto { border-top: 1px solid var(--line); }
+.admin-steps { padding-inline-start: 20px; list-style: decimal; display: grid; gap: 6px; }
+.admin-table-wrap { overflow-x: auto; margin-inline: -8px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.admin-table th { text-align: start; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding: 8px; border-bottom: 1px solid var(--line); }
+.admin-table td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.admin-table img { width: 44px; height: 55px; object-fit: cover; border-radius: 8px; background: var(--bg-2); }
+.admin-table a:hover { text-decoration: underline; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--bg-2); border-top: 1px solid var(--line); padding-block: 56px calc(96px + env(safe-area-inset-bottom)); }
