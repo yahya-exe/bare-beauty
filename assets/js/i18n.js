@@ -100,6 +100,25 @@ const STR = {
 
     '404.title': 'This page wandered off', '404.sub': 'The link may be old or mistyped.', '404.cta': 'Back to home',
     'error.load': 'Products couldn’t load. Please check your connection and refresh.', 'error.retry': 'Try again',
+
+    'footer.privacy': 'Privacy policy',
+    'privacy.eyebrow': 'Your data', 'privacy.title': 'Privacy policy', 'privacy.updated': 'Last updated 28 November 2026',
+    'privacy.s1t': 'The short version', 'privacy.s1': 'This website has no cookies, no analytics and no ads. We only see what you choose to send us on WhatsApp.',
+    'privacy.s2t': 'What stays on your device', 'privacy.s2': 'Your language choice and your order list are saved in your own browser so they’re still there when you come back. They never reach us until you send your order. Clearing your order list or your browser data removes them.',
+    'privacy.s3t': 'When you send an order', 'privacy.s3': 'Tapping “Send order on WhatsApp” opens WhatsApp with a message you can read and change before sending. If you send it, we receive the products, and any name, area or notes you added. We use these only to confirm, prepare and deliver your order and to reply to you. We never sell your details; we only share your name, address and phone with a delivery courier when needed to deliver.',
+    'privacy.s4t': 'Where you found us', 'privacy.s4': 'If you arrive from one of our links (for example on TikTok or Instagram), the order message includes a short note such as “Found you via TikTok”, so we know which channel helps. You can see it, and delete it, before you send.',
+    'privacy.s5t': 'Other services', 'privacy.s5': 'Messages go through WhatsApp (Meta), under WhatsApp’s own privacy policy. Our product list and some product photos are loaded from Google (Sheets and Drive), which — like any website you visit — can see your device’s IP address.',
+    'privacy.s6t': 'Your choices', 'privacy.s6': 'You can ask us at any time, on WhatsApp, what details we have from your orders, or ask us to delete them, and we will.',
+    'privacy.s7t': 'Questions', 'privacy.s7': 'Message us on WhatsApp — we’re happy to help.',
+
+    'order.consent': 'Your details go only to our WhatsApp.', 'order.privacyLink': 'Privacy',
+    'order.emptyErr': 'Add at least one product first.', 'order.blocked': 'WhatsApp didn’t open on this device. Copy your order and send it to us on WhatsApp.',
+    'order.copy': 'Copy order', 'order.copiedBtn': 'Copied',
+    'thanks.eyebrow': 'Order sent', 'thanks.title': 'Thank you!', 'thanks.sub': 'Your order is ready in WhatsApp — just press send there if you haven’t yet. We’ll reply to confirm everything.',
+    'thanks.again': 'Open WhatsApp again', 'thanks.copy': 'Copy my order', 'thanks.clear': 'I’ve sent it — clear my list', 'thanks.cleared': 'Your list is cleared. See you soon!',
+    'thanks.continue': 'Keep shopping', 'thanks.noOrder': 'Your order list is empty.', 'thanks.next': 'What happens next',
+    'thanks.n1': 'We read your order and check stock.', 'thanks.n2': 'We reply on WhatsApp to confirm the total, delivery and payment.', 'thanks.n3': 'Your skincare is on its way.',
+    'wa.source': 'Found you via', 'product.moreFrom': 'More from {b}', 'faq.a3Link': 'Browse by concern', 'faq.a1Link': 'Start shopping',
   },
 
   ar: {
@@ -200,6 +219,25 @@ const STR = {
 
     '404.title': 'الصفحة دي تاهت', '404.sub': 'ممكن يكون الرابط قديم أو فيه غلطة.', '404.cta': 'رجوع للرئيسية',
     'error.load': 'المنتجات ما اتحمّلتش. اتأكدي من الاتصال وحدّثي الصفحة.', 'error.retry': 'حاولي تاني',
+
+    'footer.privacy': 'سياسة الخصوصية',
+    'privacy.eyebrow': 'بياناتك', 'privacy.title': 'سياسة الخصوصية', 'privacy.updated': 'آخر تحديث: ٢٨ نوفمبر ٢٠٢٦',
+    'privacy.s1t': 'باختصار', 'privacy.s1': 'الموقع ده مفيهوش كوكيز ولا أدوات تتبّع ولا إعلانات. إحنا بنشوف بس اللي بتختاري تبعتيه لنا على واتساب.',
+    'privacy.s2t': 'اللي بيفضل على جهازك', 'privacy.s2': 'اللغة اللي اخترتيها وقائمة طلبك بيتحفظوا في المتصفح بتاعك علشان تلاقيهم لما ترجعي. مش بيوصلولنا غير لما تبعتي الطلب. ولو مسحتي القائمة أو بيانات المتصفح بيتشالوا.',
+    'privacy.s3t': 'لما تبعتي طلب', 'privacy.s3': 'لما تدوسي «ابعتي الطلب على واتساب» بيفتح واتساب برسالة تقدري تقريها وتعدّلي فيها قبل ما تبعتي. لو بعتيها، بيوصلنا المنتجات وأي اسم أو منطقة أو ملاحظات كتبتيها. بنستخدمهم بس علشان نأكد طلبك ونجهّزه ونوصّله ونرد عليكي. عمرنا ما بنبيع بياناتك، وبنشارك الاسم والعنوان والتليفون مع مندوب التوصيل بس لما يكون ضروري للتوصيل.',
+    'privacy.s4t': 'عرفتينا منين', 'privacy.s4': 'لو دخلتي من لينك من لينكاتنا (زي تيك توك أو إنستجرام)، رسالة الطلب بيكون فيها ملاحظة صغيرة زي «عرفتكم من تيك توك» علشان نعرف أنهي قناة بتفيد. تقدري تشوفيها وتمسحيها قبل ما تبعتي.',
+    'privacy.s5t': 'خدمات تانية', 'privacy.s5': 'الرسايل بتعدّي على واتساب (ميتا) وبتخضع لسياسة خصوصية واتساب. قائمة المنتجات وبعض الصور بتتحمّل من جوجل (Sheets و Drive)، واللي — زي أي موقع بتزوريه — بيقدر يشوف عنوان الـ IP بتاع جهازك.',
+    'privacy.s6t': 'حقوقك', 'privacy.s6': 'تقدري في أي وقت تسألينا على واتساب إيه البيانات اللي عندنا من طلباتك، أو تطلبي إننا نمسحها، وهنمسحها.',
+    'privacy.s7t': 'عندك سؤال؟', 'privacy.s7': 'ابعتي لنا على واتساب — يسعدنا نساعدك.',
+
+    'order.consent': 'بياناتك بتوصل لواتساب بتاعنا بس.', 'order.privacyLink': 'الخصوصية',
+    'order.emptyErr': 'ضيفي منتج واحد على الأقل الأول.', 'order.blocked': 'واتساب ما اتفتحش على الجهاز ده. انسخي طلبك وابعتيه لنا على واتساب.',
+    'order.copy': 'انسخي الطلب', 'order.copiedBtn': 'اتنسخ',
+    'thanks.eyebrow': 'الطلب اتبعت', 'thanks.title': 'شكرًا ليكي!', 'thanks.sub': 'طلبك جاهز في واتساب — دوسي إرسال هناك لو لسه ما بعتيهوش. وهنرد عليكي نأكد كل حاجة.',
+    'thanks.again': 'افتحي واتساب تاني', 'thanks.copy': 'انسخي طلبي', 'thanks.clear': 'بعته — امسحي القائمة', 'thanks.cleared': 'القائمة اتمسحت. نشوفك قريب!',
+    'thanks.continue': 'كمّلي تسوّق', 'thanks.noOrder': 'قائمة طلبك فاضية.', 'thanks.next': 'اللي هيحصل بعد كده',
+    'thanks.n1': 'بنقرا طلبك ونتأكد من المتاح.', 'thanks.n2': 'بنرد عليكي على واتساب نأكد الإجمالي والتوصيل وطريقة الدفع.', 'thanks.n3': 'منتجاتك في الطريق ليكي.',
+    'wa.source': 'عرفتكم من', 'product.moreFrom': 'المزيد من {b}', 'faq.a3Link': 'تسوّقي حسب المشكلة', 'faq.a1Link': 'ابدئي التسوّق',
   },
 };
 

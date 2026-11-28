@@ -40,7 +40,7 @@ export const imgUrl = (name) => `assets/img/products/${name}.jpg`;
 export const imgUrlSm = (name) => `assets/img/products/${name}-sm.jpg`;
 
 /* ---------- sheet cell helpers ---------- */
-const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u0008\u000B-\u001F\u007F‪-‮⁦-⁩]/g, '').trim().slice(0, max);
+  const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u0008\u000B-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, '').trim().slice(0, max);
 export const slugify = (s) => clean(s, 120).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
 const fold = (s) => clean(s, 80).toLowerCase().replace(/\s+/g, ' ');
@@ -127,10 +127,10 @@ async function fetchSheetText(fresh) {
 export function buildCatalog(text) {
   issues = [];
   for (const k of Object.keys(BRANDS)) delete BRANDS[k];
-  const rows = parseCsv(text.replace(/^﻿/, ''));
+  const rows = parseCsv(text.replace(/^\uFEFF/, ''));
   if (!rows.length) return Object.freeze([]);
-  // Strip BOM / zero-width chars: an imported CSV can leave one stuck to the first header ("﻿id")
-  const head = rows[0].map((h) => fold(h.replace(/[﻿​-‍]/g, '')).replace(/[\s()]+/g, '_').replace(/_+$/, ''));
+  // Strip BOM / zero-width chars: an imported CSV can leave one stuck to the first header ("\uFEFFid")
+  const head = rows[0].map((h) => fold(h.replace(/[\uFEFF\u200B-\u200D]/g, '')).replace(/[\s()]+/g, '_').replace(/_+$/, ''));
   const col = (...names) => head.findIndex((h) => names.includes(h));
   const C = {
     id: col('id'), brand: col('brand'), name: col('name', 'product'), size: col('size'), type: col('type'),

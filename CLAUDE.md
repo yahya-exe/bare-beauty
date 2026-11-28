@@ -27,4 +27,10 @@ sister. Ordering is a WhatsApp message, not a checkout. Also a portfolio/sales d
   browsers withhold frames. Commit start state with a forced reflow instead.
 - Product images: re-encode through System.Drawing (strips metadata) at 1100px + 520px `-sm`.
   Pillow doesn't build on this machine's msys2 Python.
+- Fonts are self-hosted (`assets/fonts/`, variable files with weight ranges); CSP allows
+  only `'self'` for styles and fonts. Don't re-add Google Fonts links.
+- In `order.js`, anything `read()` touches at module load must be declared above it (a TDZ
+  error there once silently emptied every order list). Keep `limitOf` a function declaration.
+- Write `\u` escapes in JS regexes via PowerShell single-quoted strings or check the result:
+  some editors decode them into literal invisible characters.
 - Git identity: personal (`yahya-exe`), set per-repo. Branch `main`.

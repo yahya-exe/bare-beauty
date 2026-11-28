@@ -9,6 +9,7 @@ const PAGES = {
   shop: () => import('./pages/shop.js'),
   product: () => import('./pages/product.js'),
   admin: () => import('./pages/admin.js'),
+  thanks: () => import('./pages/thanks.js'),
 };
 
 // Static pages link to WhatsApp via [data-wa]; point them at the configured chat.
@@ -20,9 +21,29 @@ function wireChatLinks() {
   });
 }
 
+// Shimmering placeholders shown while the product sheet loads (replaced by the real content).
+function paintSkeletons(name) {
+  const cards = (n) => Array.from({ length: n }, () => h('div', { class: 'card skel-card', 'aria-hidden': 'true' },
+    h('div', { class: 'skel skel-media' }), h('div', { class: 'skel skel-line skel-short' }), h('div', { class: 'skel skel-line' }), h('div', { class: 'skel skel-line skel-price' })));
+  const fill = (id, nodes) => { const el = document.getElementById(id); if (el && !el.children.length) el.replaceChildren(...nodes); };
+  if (name === 'home') {
+    fill('concern-grid', Array.from({ length: 10 }, () => h('div', { class: 'skel skel-tile', 'aria-hidden': 'true' })));
+    fill('picks-rail', cards(4));
+  }
+  if (name === 'shop') fill('shop-grid', cards(8));
+  if (name === 'product') {
+    fill('product-host', [h('div', { class: 'product container skel-product', 'aria-hidden': 'true' },
+      h('div', { class: 'skel skel-gallery' }),
+      h('div', { class: 'skel-info' }, ...['skel-short', '', 'skel-title', 'skel-price', '', ''].map((c) => h('div', { class: `skel skel-line ${c}` })),
+        h('div', { class: 'skel skel-button' }), h('div', { class: 'skel skel-button' })))]);
+  }
+}
+
 async function start() {
   applyI18n();
   document.documentElement.classList.remove('i18n-pending');
+  order.captureSource(); // remembers ?utm_source=tiktok etc. for this visit's order message
+  paintSkeletons(document.body.dataset.page);
   renderShell();
   wireChatLinks();
   document.addEventListener('langchange', wireChatLinks);

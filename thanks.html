@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://lh3.googleusercontent.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>Thank you — Bare Beauty</title>
+  <meta name="theme-color" content="#f8f2ee">
+  <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/files/jost-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/boot.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-page="thanks">
+  <div id="site-header"></div>
+  <main id="main" class="container thanks">
+    <div class="thanks-card">
+      <svg class="thanks-check" viewBox="0 0 80 80" aria-hidden="true">
+        <circle class="thanks-ring" cx="40" cy="40" r="36"/>
+        <path class="thanks-tick" d="M25 41.5 35 51.5 56 30"/>
+      </svg>
+      <p class="eyebrow" data-i18n="thanks.eyebrow">Order sent</p>
+      <h1 class="page-title" data-i18n="thanks.title">Thank you!</h1>
+      <p class="thanks-sub" data-i18n="thanks.sub">Your order is ready in WhatsApp — just press send there if you haven’t yet. We’ll reply to confirm everything.</p>
+      <div id="thanks-actions" class="thanks-actions"></div>
+    </div>
+    <section class="thanks-next" data-reveal>
+      <h2 data-i18n="thanks.next">What happens next</h2>
+      <ol class="steps" data-stagger>
+        <li class="step"><span class="step-num" aria-hidden="true">01</span><p data-i18n="thanks.n1">We read your order and check stock.</p></li>
+        <li class="step"><span class="step-num" aria-hidden="true">02</span><p data-i18n="thanks.n2">We reply on WhatsApp to confirm the total, delivery and payment.</p></li>
+        <li class="step"><span class="step-num" aria-hidden="true">03</span><p data-i18n="thanks.n3">Your skincare is on its way.</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

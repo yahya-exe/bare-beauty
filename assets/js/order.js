@@ -4,6 +4,9 @@ import { t, formatPrice } from './i18n.js';
 
 const KEY = 'bb-order';
 const listeners = new Set();
+// Per-product caps (stock), set once the catalogue loads; the global max applies until then.
+// Declared before read() runs: read() -> clampQty() -> limitOf() needs it initialised.
+const limits = new Map();
 let items = read();
 
 // Reads and sanitises the saved list — anything malformed or tampered is dropped.
@@ -19,18 +22,20 @@ function read() {
       seen.add(id);
       return [{ id, qty }];
     });
-  } catch {
+  } catch (err) {
+    console.warn('Order list could not be read', err); // surfaced so a bug here can't silently empty the list again
     return [];
   }
 }
 
-// Per-product caps (stock), set once the catalogue loads; the global max applies until then.
-const limits = new Map();
 export function setLimits(catalog) {
   limits.clear();
   catalog.forEach((p) => limits.set(p.id, p.limit));
 }
-export const limitOf = (id) => Math.min(CONFIG.maxQtyPerItem, limits.has(id) ? limits.get(id) : CONFIG.maxQtyPerItem);
+// A function declaration (hoisted), not a const arrow: read() calls this while the module is still loading.
+export function limitOf(id) {
+  return Math.min(CONFIG.maxQtyPerItem, limits.has(id) ? limits.get(id) : CONFIG.maxQtyPerItem);
+}
 
 function clampQty(q, id) {
   const n = Math.floor(Number(q));
@@ -95,7 +100,7 @@ export function lines(catalog) {
 
 // Strips control characters and caps length on customer-typed text before it goes into the message.
 export function cleanInput(s, max) {
-  return String(s ?? '').replace(/[\u0000-\u001F\u007F​-‏‪-‮⁦-⁩]/g, ' ')
+  return String(s ?? '').replace(/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, ' ')
     .replace(/\s+/g, ' ').trim().slice(0, max);
 }
 
@@ -118,27 +123,68 @@ export function buildMessage(catalog, details = {}) {
   if (name) out.push(`${t('wa.name')}: ${name}`);
   if (area) out.push(`${t('wa.area')}: ${area}`);
   if (notes) out.push(`${t('wa.notes')}: ${notes}`);
-  return out.join('\n');
+  return withSource(out.join('\n'));
 }
 
 // One-product "order now" message.
 export function buildSingleMessage(p, qty) {
   const price = p.price == null ? t('wa.ask') : formatPrice(p.price * qty);
-  return t('wa.single', { name: label(p), qty: `× ${qty} — ${price}` });
+  return withSource(t('wa.single', { name: label(p), qty: `× ${qty} — ${price}` }));
+}
+
+/* ---------- Where the shopper came from (privacy-friendly "UTM") ---------- */
+// Known channels; anything else from ?utm_source= is kept only if it's a short plain slug.
+const SOURCES = { tiktok: 'TikTok', tt: 'TikTok', instagram: 'Instagram', ig: 'Instagram', facebook: 'Facebook', fb: 'Facebook',
+  whatsapp: 'WhatsApp', wa: 'WhatsApp', google: 'Google', snapchat: 'Snapchat', qr: 'QR code', flyer: 'Flyer' };
+const SOURCE_KEY = 'bb-src';
+
+// First-touch for this visit: ?utm_source= / ?src= wins, else a social referrer. Session only.
+export function captureSource() {
+  let src = '';
+  try { if (sessionStorage.getItem(SOURCE_KEY)) return; } catch { return; }
+  const u = new URLSearchParams(location.search);
+  const raw = (u.get('utm_source') || u.get('src') || '').toLowerCase().trim();
+  if (Object.hasOwn(SOURCES, raw)) src = SOURCES[raw];
+  else if (/^[a-z0-9-]{2,20}$/.test(raw)) src = raw;
+  else {
+    let host = '';
+    try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch { /* bad referrer */ }
+    const m = host.match(/(tiktok|instagram|facebook|google)\./);
+    if (m) src = SOURCES[m[1]];
+  }
+  if (src) try { sessionStorage.setItem(SOURCE_KEY, src); } catch { /* ignore */ }
+}
+const sourceLabel = () => { try { return sessionStorage.getItem(SOURCE_KEY) || ''; } catch { return ''; } };
+const withSource = (msg) => (sourceLabel() ? `${msg}\n\n${t('wa.source')}: ${sourceLabel()}` : msg);
+
+/* ---------- Last sent order (for the thank-you page) ---------- */
+const LAST_KEY = 'bb-last-order';
+// Kept in sessionStorage only: it can hold the shopper's name/area, so it dies with the tab.
+export function rememberLastOrder(text, kind) {
+  try { sessionStorage.setItem(LAST_KEY, JSON.stringify({ text: String(text).slice(0, 4000), kind: kind === 'single' ? 'single' : 'list', t: Date.now() })); } catch { /* ignore */ }
+}
+export function lastOrder() {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(LAST_KEY) || 'null');
+    return v && typeof v.text === 'string' ? v : null;
+  } catch { return null; }
+}
+
+// Copies the order text; resolves true when the clipboard accepted it.
+export async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
 const digitsOnly = () => String(CONFIG.whatsappNumber || '').replace(/\D/g, '');
 
-// Opens WhatsApp with the message. Without a phone number configured, copies the
-// text and opens the business link. Resolves to 'direct' | 'copied' | 'manual'.
+// Opens WhatsApp with the message. Resolves to:
+//   'opened'  — WhatsApp opened in a new tab/app (this page stays)
+//   'same'    — popups blocked, so this tab is navigating to WhatsApp
+//   'copied' / 'manual' — no number configured: text copied (or not) and business link opened
 export async function sendToWhatsApp(text) {
   const num = digitsOnly();
-  if (/^\d{8,15}$/.test(num)) {
-    openExternal(`https://wa.me/${num}?text=${encodeURIComponent(text)}`);
-    return 'direct';
-  }
-  let copied = false;
-  try { await navigator.clipboard.writeText(text); copied = true; } catch { /* clipboard unavailable */ }
+  if (/^\d{8,15}$/.test(num)) return openExternal(`https://wa.me/${num}?text=${encodeURIComponent(text)}`);
+  const copied = await copyText(text);
   openExternal(CONFIG.whatsappLink);
   return copied ? 'copied' : 'manual';
 }
@@ -151,12 +197,13 @@ export function chatUrl() {
 
 // Opens an allow-listed WhatsApp URL in a new tab without giving it access to this page.
 function openExternal(url) {
-  if (!/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(url)) return;
+  if (!/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(url)) return 'blocked';
   // No 'noopener' feature string: with it window.open always returns null, so we
   // couldn't detect a blocked popup. Sever the opener by hand instead.
   const w = window.open(url, '_blank');
-  if (w) w.opener = null;
-  else location.href = url; // popup blocked (some in-app browsers): navigate instead
+  if (w) { w.opener = null; return 'opened'; }
+  location.href = url; // popup blocked (some in-app browsers): navigate instead
+  return 'same';
 }
 
 export { label as productLabel };

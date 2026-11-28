@@ -317,14 +317,42 @@ function renderDrawer() {
       h('span', {}, t('order.total'), h('small', { class: 'muted', text: ` · ${tCount('order.items', order.count())}` })),
       h('strong', { class: 'tnum', text: formatPrice(known) + (missing ? ' +' : '') })),
     missing ? h('p', { class: 'muted small', text: t('order.priceNote') }) : null,
-    h('button', { class: 'btn btn-wa btn-block', type: 'button', onclick: sendOrder }, icon('whatsapp'), t('order.send')),
-    h('p', { class: 'drawer-help muted small', text: t('order.help') })].filter(Boolean));
+    h('div', { class: 'form-error', id: 'order-error', role: 'alert', hidden: true }),
+    h('button', { class: 'btn btn-wa btn-block', type: 'button', onclick: (e) => sendOrder(e.currentTarget) }, icon('whatsapp'), t('order.send')),
+    h('p', { class: 'drawer-help muted small' }, t('order.help'), ' ', t('order.consent'), ' ',
+      h('a', { href: 'privacy.html', class: 'inline-link', text: t('order.privacyLink') }))].filter(Boolean));
 }
 
-async function sendOrder() {
-  const result = await order.sendToWhatsApp(order.buildMessage(catalogRef, details));
-  if (result === 'copied') toast(t('order.copied'), 'ok');
-  else if (result === 'manual') toast(t('order.copyFail'));
+// Shows an inline error in the drawer; with `copyTextValue`, adds a "Copy order" fallback button.
+function showOrderError(msg, copyTextValue) {
+  const box = document.getElementById('order-error');
+  if (!box) return;
+  const copyBtn = copyTextValue ? h('button', {
+    class: 'btn btn-outline btn-sm', type: 'button',
+    onclick: async (e) => { if (await order.copyText(copyTextValue)) { e.currentTarget.textContent = t('order.copiedBtn'); } },
+  }, t('order.copy')) : null;
+  box.replaceChildren(...[icon('sparkle'), h('p', { text: msg }), copyBtn].filter(Boolean));
+  box.hidden = false;
+  if (!reducedMotion()) box.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 320 });
+}
+
+// Sends the list to WhatsApp, then moves this tab to the thank-you page (success state).
+async function sendOrder(btn) {
+  if (!order.lines(catalogRef).length) { showOrderError(t('order.emptyErr')); return; }
+  const text = order.buildMessage(catalogRef, details);
+  order.rememberLastOrder(text, 'list');
+  btn?.classList.add('is-sending');
+  const result = await order.sendToWhatsApp(text);
+  btn?.classList.remove('is-sending');
+  afterSend(result, text);
+}
+
+// Shared by the drawer and the product page's "Order now".
+export function afterSend(result, text) {
+  if (result === 'opened' || result === 'copied') { location.href = 'thanks.html'; return; }
+  if (result === 'same') return; // this tab is already on its way to WhatsApp
+  showOrderError(t('order.blocked'), text); // 'manual' / 'blocked': WhatsApp couldn't open
+  toast(t('order.blocked'));
 }
 
 // Keeps the header count, the floating pill and their little "bump" animation current.
@@ -380,7 +408,7 @@ function buildFooter() {
       h('ul', {}, h('li', {}, h('a', { href: page('shop'), text: t('nav.shop') })),
         CONCERNS.slice(0, 5).map((c) => h('li', {}, h('a', { href: page('shop', { concern: c.id }), text: L(c) }))))),
     h('div', { class: 'footer-col' }, h('p', { class: 'footer-title', text: t('footer.help') }),
-      h('ul', {}, [['nav.about', 'about.html'], ['nav.faq', 'faq.html'], ['nav.contact', 'contact.html']].map(([k, href]) => h('li', {}, h('a', { href, text: t(k) }))))),
+      h('ul', {}, [['nav.about', 'about.html'], ['nav.faq', 'faq.html'], ['nav.contact', 'contact.html'], ['footer.privacy', 'privacy.html']].map(([k, href]) => h('li', {}, h('a', { href, text: t(k) }))))),
     h('div', { class: 'footer-col' }, h('p', { class: 'footer-title', text: t('footer.follow') }),
       h('ul', { class: 'footer-social' },
         h('li', {}, h('a', { href: order.chatUrl(), target: '_blank', rel: 'noopener noreferrer' }, icon('whatsapp'), t('contact.whatsapp'))),

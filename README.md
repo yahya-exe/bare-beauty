@@ -60,8 +60,16 @@ Any static host works. On Netlify or Cloudflare Pages, `_headers` adds the secur
 
 ## Layout
 
+## Tracking where orders come from
+
+`/admin.html` lists ready-made links (`?utm_source=tiktok`, `instagram`, `whatsapp`, …). An
+order placed after tapping one ends with "Found you via TikTok" in the WhatsApp message.
+Nothing is tracked or stored beyond the visitor's own browser tab, and there are no cookies.
+
 ```
-index.html shop.html product.html about.html contact.html faq.html admin.html 404.html
+index.html shop.html product.html about.html contact.html faq.html privacy.html
+thanks.html (after sending an order)  admin.html (shop checker)  404.html
+assets/fonts/              self-hosted fonts (no Google requests)
 assets/css/styles.css      all styles (logical properties → RTL for free)
 assets/js/boot.js          sets language/direction before first paint
 assets/js/main.js          entry: shell, catalogue, page module

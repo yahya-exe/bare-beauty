@@ -2,7 +2,7 @@
 import { concernById, typeById } from '../catalog.js';
 import { L, t, formatPrice } from '../i18n.js';
 import * as order from '../order.js';
-import { h, icon, productCard, reveal, syncAddButtons, flyToBag, toast, reducedMotion, page, stockBadge } from '../ui.js';
+import { h, icon, productCard, reveal, syncAddButtons, flyToBag, toast, reducedMotion, page, stockBadge, afterSend, openDrawer } from '../ui.js';
 
 let catalog = [];
 let product = null;
@@ -15,7 +15,7 @@ export function init(c) {
   qty = Math.max(1, Math.min(product?.limit || 1, order.qtyOf(product?.id) || 1)); // never above stock
   render();
   document.addEventListener('langchange', render);
-  order.subscribe(() => { if (product) renderBuy(); });
+  order.subscribe(() => { if (product) { renderBuy(); if (buybar) renderBuyBar(); } });
 }
 
 function render() {
@@ -59,13 +59,97 @@ function render() {
         h('p', { class: 'product-note muted small' }, icon('whatsapp'), h('span', { text: t('product.note') })),
         h('div', { class: 'accordions' },
           p.ingredients?.length ? accordion(t('product.keyIngredients'), h('ul', { class: 'ingredients' }, p.ingredients.map((x) => h('li', { text: x })))) : null,
-          accordion(t('product.howToUse'), h('p', { text: t(`use.${p.type}`) }), true)))),
+          accordion(t('product.howToUse'), h('p', { text: t(`use.${p.type}`) }), true)),
+        h('a', { class: 'text-link more-from', href: page('shop', { brand: p.brand }) }, t('product.moreFrom', { b: p.brandName }), icon('arrow', 'flip-rtl')))),
     related(p)].filter(Boolean));
 
   renderBuy();
   wireGallery();
+  watchBuyBox();
+  setProductMeta(p);
   syncAddButtons();
   reveal();
+}
+
+/* ---------- sticky buy bar (phones): keeps the call-to-action on screen ---------- */
+let buybar = null;
+let buyIO = null;
+
+function renderBuyBar() {
+  const p = product;
+  if (!buybar) {
+    buybar = h('div', { class: 'buybar', role: 'region', 'aria-label': p.name, inert: true });
+    document.body.append(buybar);
+  }
+  const inOrder = order.qtyOf(p.id);
+  const cta = !p.available
+    ? h('span', { class: 'badge badge-out badge-lg', text: t('card.soldOut') })
+    : inOrder
+      ? h('button', { class: 'btn btn-outline btn-sm', type: 'button', onclick: openDrawer }, icon('bag'), t('order.open'))
+      : h('button', {
+        class: 'btn btn-dark btn-sm', type: 'button',
+        onclick: () => { order.setQty(p.id, qty); flyToBag(document.querySelector('.buybar-thumb')); toast(t('order.added'), 'ok'); },
+      }, icon('bag'), t('product.addToOrder'));
+  buybar.replaceChildren(
+    h('img', { class: 'buybar-thumb', src: p.photos[0].sm, alt: '', width: 44, height: 55 }),
+    h('div', { class: 'buybar-info' },
+      h('p', { class: 'buybar-name', text: p.name }),
+      h('p', { class: 'buybar-price tnum', text: p.price == null ? t('card.priceOnRequest') : formatPrice(p.price) })),
+    cta);
+}
+
+// Shows the bar once the real buy box has scrolled up out of view; hides it again near it.
+function watchBuyBox() {
+  buyIO?.disconnect();
+  const box = document.getElementById('buy');
+  if (!box || !('IntersectionObserver' in window)) return;
+  renderBuyBar();
+  buyIO = new IntersectionObserver(([e]) => {
+    const show = !e.isIntersecting && e.boundingClientRect.top < 0;
+    buybar.classList.toggle('is-visible', show);
+    buybar.inert = !show; // hidden bar must not be reachable by keyboard
+    document.body.classList.toggle('buybar-on', show);
+  });
+  buyIO.observe(box);
+}
+
+/* ---------- search & share previews ---------- */
+// Absolute URL (social previews and Google need full addresses).
+const abs = (u) => new URL(u, location.href).href;
+
+function setMeta(attr, key, content) {
+  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.append(el); }
+  el.setAttribute('content', content);
+}
+
+// Per-product share preview + schema.org Product data (price and stock in Google results).
+function setProductMeta(p) {
+  const title = `${p.brandName} ${p.name} — Bare Beauty`;
+  const desc = L(p.desc) || t('footer.tagline');
+  setMeta('property', 'og:type', 'product');
+  setMeta('property', 'og:title', title);
+  setMeta('property', 'og:description', desc);
+  setMeta('property', 'og:image', abs(p.photos[0].src));
+  setMeta('name', 'twitter:card', 'summary_large_image');
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: `${p.brandName} ${p.name}${p.size ? ' ' + p.size : ''}`,
+    sku: p.id,
+    brand: { '@type': 'Brand', name: p.brandName },
+    image: p.photos.map((ph) => abs(ph.src)),
+    description: desc,
+  };
+  if (p.price != null) {
+    data.offers = {
+      '@type': 'Offer', priceCurrency: 'EGP', price: String(p.price), url: location.href,
+      availability: p.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    };
+  }
+  let ld = document.getElementById('ld-product');
+  if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ld-product'; document.head.append(ld); }
+  ld.textContent = JSON.stringify(data); // DOM text, not HTML parsing — safe from injection
 }
 
 function accordion(title, body, open = false) {
@@ -138,9 +222,9 @@ function renderBuy() {
     h('button', {
       class: 'btn btn-wa btn-block', type: 'button',
       onclick: async () => {
-        const r = await order.sendToWhatsApp(order.buildSingleMessage(p, qty));
-        if (r === 'copied') toast(t('order.copied'), 'ok');
-        else if (r === 'manual') toast(t('order.copyFail'));
+        const text = order.buildSingleMessage(p, qty);
+        order.rememberLastOrder(text, 'single');
+        afterSend(await order.sendToWhatsApp(text), text);
       },
     }, icon('whatsapp'), t('product.orderNow')));
 }

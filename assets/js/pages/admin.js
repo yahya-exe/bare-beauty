@@ -3,6 +3,7 @@ import { CONFIG } from '../config.js';
 import { loadCatalog, getIssues, getSource, TYPES, CONCERNS, typeById } from '../catalog.js';
 import { formatPrice } from '../i18n.js';
 import { h, icon, setCatalog, stockBadge, page } from '../ui.js';
+import { copyText } from '../order.js';
 
 let catalog = [];
 
@@ -55,6 +56,8 @@ function render() {
       refreshBtn,
       h('a', { class: 'btn btn-outline', href: page('shop') }, icon('bag'), 'View shop')),
 
+    sourceLinks(),
+
     issues.length ? h('section', { class: 'admin-card' },
       h('h2', { text: errors.length ? 'Fix these rows' : 'Things to check' }),
       h('ul', { class: 'admin-issues' }, [...errors, ...warns, ...hidden].map((i) => h('li', { class: `issue issue-${i.level}` },
@@ -93,6 +96,24 @@ function render() {
             h('td', { class: 'tnum', text: p.price == null ? '—' : formatPrice(p.price) }),
             h('td', {}, stockBadge(p, 'badge-inline') || h('span', { class: 'muted small', text: p.stock == null ? 'not tracked' : String(p.stock) })),
             h('td', { class: 'muted tnum', text: String(p.row) }))))))));
+}
+
+// Ready-made tracked links: orders placed after tapping one say "Found you via …" in WhatsApp.
+function sourceLinks() {
+  const base = new URL('./', location.href).href; // the site's home, wherever it's hosted
+  const rows = [['TikTok bio', 'tiktok'], ['Instagram bio', 'instagram'], ['WhatsApp status / chats', 'whatsapp'], ['Facebook', 'facebook'], ['QR code or flyer', 'qr']];
+  return h('section', { class: 'admin-card' },
+    h('h2', { text: 'Links for your posts' }),
+    h('p', { class: 'small muted', text: 'Share these instead of the plain website address. When someone orders after tapping one, their WhatsApp message ends with "Found you via TikTok" (or Instagram…), so you can see which posts bring orders. No cookies or tracking are used.' }),
+    h('ul', { class: 'admin-links' }, rows.map(([label, src]) => {
+      const url = `${base}?utm_source=${src}`;
+      return h('li', {},
+        h('div', {}, h('strong', { text: label }), h('code', { text: url })),
+        h('button', {
+          class: 'btn btn-outline btn-sm', type: 'button',
+          onclick: async (e) => { if (await copyText(url)) e.currentTarget.textContent = 'Copied'; },
+        }, 'Copy'));
+    })));
 }
 
 function stat(n, label, cls = '') {
