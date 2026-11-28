@@ -26,7 +26,8 @@ export const CONFIG = Object.freeze({
   // Link the family uses to edit the sheet (shown on admin.html only).
   sheetEditUrl: 'https://docs.google.com/spreadsheets/d/1Wcg5FocVdvHXpYP8r8e8MkXRdHoJQR0PGAE-jW3kFrs/edit', // only people it's shared with can edit
   // Shared Google Drive folder for new product photos (shown on admin.html only).
-  photosFolderUrl: '',
+  // Files put here are viewable by anyone with the link (needed for the site to show them).
+  photosFolderUrl: 'https://drive.google.com/drive/folders/1OimcRZbYXp0ofb9OtZG1QyMVJdfVLfZr',
 
   // Show "Only N left" when stock is at or below this number.
   lowStockAt: 2,
