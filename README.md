@@ -53,10 +53,17 @@ sheet is ever unreachable, the site falls back to the bundled `data/products.csv
 `assets/js/config.js` holds the WhatsApp number, social links, the sheet links, the
 "Only N left" threshold (`lowStockAt`) and the per-item order cap.
 
-## Deploying
+## Hosting
 
-Any static host works. On Netlify or Cloudflare Pages, `_headers` adds the security headers
-(CSP, HSTS, frame blocking, etc.) automatically.
+Live at **https://bare-beauty.pages.dev** on Cloudflare Pages (free). Every push to `main`
+on GitHub redeploys automatically within a minute — there is no build step (output dir `/`).
+`_headers` adds the security headers (CSP, HSTS, frame blocking, etc.).
+
+Links are written without `.html` (`/shop`, `/product?id=…`), matching how Cloudflare serves
+pages; `tools/serve.py` does the same locally. If you move to a custom domain, update the
+absolute `https://bare-beauty.pages.dev` addresses (canonical/og tags, `sitemap.xml`,
+`robots.txt`). `sitemap.xml` lists products as of its last update — regenerate it after
+adding many products.
 
 ## Layout
 

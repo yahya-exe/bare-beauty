@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
+  <base href="/"><!-- served at any depth: resolve links and data from the site root -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://lh3.googleusercontent.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; manifest-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -21,7 +22,7 @@
     <img src="/assets/img/brand/monogram.png" alt="" width="140" height="140">
     <h1 class="page-title" data-i18n="404.title">This page wandered off</h1>
     <p class="muted" data-i18n="404.sub">The link may be old or mistyped.</p>
-    <a class="btn btn-dark" href="/index.html" data-i18n="404.cta">Back to home</a>
+    <a class="btn btn-dark" href="/" data-i18n="404.cta">Back to home</a>
   </main>
   <footer id="site-footer" class="site-footer"></footer>
 </body>

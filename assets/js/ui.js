@@ -96,7 +96,8 @@ export function reveal(root = document) {
 }
 
 /* ---------- Shell: header, menus, footer, order drawer ---------- */
-const page = (name, query) => `${name}.html${query ? '?' + new URLSearchParams(query) : ''}`;
+// Clean URLs (Cloudflare serves /shop from shop.html; linking to .html would cost a redirect)
+const page = (name, query) => `${name}${query ? '?' + new URLSearchParams(query) : ''}`;
 
 let catalogRef = [];
 let buildShell = () => {};
@@ -142,15 +143,15 @@ function buildHeader() {
     h('header', { class: 'site-header' },
       h('div', { class: 'header-inner container' },
         h('button', { class: 'icon-btn menu-btn', type: 'button', 'aria-label': t('nav.menu'), onclick: openMenu }, icon('menu')),
-        h('a', { class: 'logo', href: 'index.html', 'aria-label': `${CONFIG.brandName} — ${t('nav.home')}` },
+        h('a', { class: 'logo', href: './', 'aria-label': `${CONFIG.brandName} — ${t('nav.home')}` },
           h('img', { class: 'logo-mark', src: 'assets/img/brand/monogram.png', alt: '', width: 40, height: 40 }),
           h('span', { class: 'logo-word', text: 'BARE BEAUTY' })),
         h('nav', { class: 'main-nav', 'aria-label': 'Main' },
           navWrap,
-          navLink('nav.concerns', 'index.html#concerns', ''),
-          navLink('nav.about', 'about.html', 'about'),
-          navLink('nav.faq', 'faq.html', 'faq'),
-          navLink('nav.contact', 'contact.html', 'contact')),
+          navLink('nav.concerns', './#concerns', ''),
+          navLink('nav.about', 'about', 'about'),
+          navLink('nav.faq', 'faq', 'faq'),
+          navLink('nav.contact', 'contact', 'contact')),
         h('div', { class: 'header-actions' },
           h('a', { class: 'icon-btn search-btn', href: page('shop', { focus: 'search' }), 'aria-label': t('shop.searchLabel') }, icon('search')),
           h('button', { class: 'lang-btn', type: 'button', lang: getLang() === 'ar' ? 'en' : 'ar', 'aria-label': t('nav.langLabel'),
@@ -211,9 +212,9 @@ function buildMenu() {
       acc(t('nav.concerns'), CONCERNS.map((c) => [L(c), page('shop', { concern: c.id })])),
       acc(t('home.typesTitle'), TYPES.map((x) => [L(x), page('shop', { type: x.id })])),
       acc(t('nav.brands'), Object.entries(BRANDS).sort((a, b) => a[1].localeCompare(b[1])).map(([id, n]) => [n, page('shop', { brand: id })])),
-      h('a', { class: 'menu-link', href: 'about.html', text: t('nav.about') }),
-      h('a', { class: 'menu-link', href: 'faq.html', text: t('nav.faq') }),
-      h('a', { class: 'menu-link', href: 'contact.html', text: t('nav.contact') })),
+      h('a', { class: 'menu-link', href: 'about', text: t('nav.about') }),
+      h('a', { class: 'menu-link', href: 'faq', text: t('nav.faq') }),
+      h('a', { class: 'menu-link', href: 'contact', text: t('nav.contact') })),
     h('div', { class: 'menu-foot' },
       h('a', { class: 'btn btn-wa', href: order.chatUrl(), target: '_blank', rel: 'noopener noreferrer' }, icon('whatsapp'), t('footer.chat')),
       h('button', { class: 'lang-btn lang-btn-lg', type: 'button', lang: getLang() === 'ar' ? 'en' : 'ar',
@@ -320,7 +321,7 @@ function renderDrawer() {
     h('div', { class: 'form-error', id: 'order-error', role: 'alert', hidden: true }),
     h('button', { class: 'btn btn-wa btn-block', type: 'button', onclick: (e) => sendOrder(e.currentTarget) }, icon('whatsapp'), t('order.send')),
     h('p', { class: 'drawer-help muted small' }, t('order.help'), ' ', t('order.consent'), ' ',
-      h('a', { href: 'privacy.html', class: 'inline-link', text: t('order.privacyLink') }))].filter(Boolean));
+      h('a', { href: 'privacy', class: 'inline-link', text: t('order.privacyLink') }))].filter(Boolean));
 }
 
 // Shows an inline error in the drawer; with `copyTextValue`, adds a "Copy order" fallback button.
@@ -349,7 +350,7 @@ async function sendOrder(btn) {
 
 // Shared by the drawer and the product page's "Order now".
 export function afterSend(result, text) {
-  if (result === 'opened' || result === 'copied') { location.href = 'thanks.html'; return; }
+  if (result === 'opened' || result === 'copied') { location.href = 'thanks'; return; }
   if (result === 'same') return; // this tab is already on its way to WhatsApp
   showOrderError(t('order.blocked'), text); // 'manual' / 'blocked': WhatsApp couldn't open
   toast(t('order.blocked'));
@@ -408,7 +409,7 @@ function buildFooter() {
       h('ul', {}, h('li', {}, h('a', { href: page('shop'), text: t('nav.shop') })),
         CONCERNS.slice(0, 5).map((c) => h('li', {}, h('a', { href: page('shop', { concern: c.id }), text: L(c) }))))),
     h('div', { class: 'footer-col' }, h('p', { class: 'footer-title', text: t('footer.help') }),
-      h('ul', {}, [['nav.about', 'about.html'], ['nav.faq', 'faq.html'], ['nav.contact', 'contact.html'], ['footer.privacy', 'privacy.html']].map(([k, href]) => h('li', {}, h('a', { href, text: t(k) }))))),
+      h('ul', {}, [['nav.about', 'about'], ['nav.faq', 'faq'], ['nav.contact', 'contact'], ['footer.privacy', 'privacy']].map(([k, href]) => h('li', {}, h('a', { href, text: t(k) }))))),
     h('div', { class: 'footer-col' }, h('p', { class: 'footer-title', text: t('footer.follow') }),
       h('ul', { class: 'footer-social' },
         h('li', {}, h('a', { href: order.chatUrl(), target: '_blank', rel: 'noopener noreferrer' }, icon('whatsapp'), t('contact.whatsapp'))),

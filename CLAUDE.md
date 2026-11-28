@@ -33,4 +33,7 @@ sister. Ordering is a WhatsApp message, not a checkout. Also a portfolio/sales d
   error there once silently emptied every order list). Keep `limitOf` a function declaration.
 - Write `\u` escapes in JS regexes via PowerShell single-quoted strings or check the result:
   some editors decode them into literal invisible characters.
+- Hosted on Cloudflare Pages (project `bare-beauty`, account of 1mansoora96 Gmail), auto-deploys
+  from `main`. Internal links are extensionless (`shop`, not `shop.html`) — Cloudflare 308-redirects
+  `.html`. `404.html` uses `<base href="/">` because it's served at any depth.
 - Git identity: personal (`yahya-exe`), set per-repo. Branch `main`.

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /data/
-Disallow: /admin.html
-Disallow: /thanks.html
+Disallow: /admin
+Disallow: /thanks
+
+Sitemap: https://bare-beauty.pages.dev/sitemap.xml

@@ -36,7 +36,7 @@ function render() {
   // filter(Boolean): related() may return null, which replaceChildren would print as "null"
   host.replaceChildren(...[
     h('nav', { class: 'crumbs container', 'aria-label': 'Breadcrumb' },
-      h('a', { href: 'index.html', text: t('product.home') }), h('span', { 'aria-hidden': 'true', text: '/' }),
+      h('a', { href: './', text: t('product.home') }), h('span', { 'aria-hidden': 'true', text: '/' }),
       h('a', { href: page('shop'), text: t('nav.shop') }), h('span', { 'aria-hidden': 'true', text: '/' }),
       h('a', { href: page('shop', { brand: p.brand }), text: p.brandName })),
     h('div', { class: 'product container' },
@@ -132,6 +132,12 @@ function setProductMeta(p) {
   setMeta('property', 'og:description', desc);
   setMeta('property', 'og:image', abs(p.photos[0].src));
   setMeta('name', 'twitter:card', 'summary_large_image');
+  // One canonical address per product (drops tracking params like ?utm_source=)
+  const canonical = abs(`product?id=${encodeURIComponent(p.id)}`);
+  setMeta('property', 'og:url', canonical);
+  let link = document.head.querySelector('link[rel="canonical"]');
+  if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.append(link); }
+  link.href = canonical;
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -143,7 +149,7 @@ function setProductMeta(p) {
   };
   if (p.price != null) {
     data.offers = {
-      '@type': 'Offer', priceCurrency: 'EGP', price: String(p.price), url: location.href,
+      '@type': 'Offer', priceCurrency: 'EGP', price: String(p.price), url: canonical,
       availability: p.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
     };
   }

@@ -30,6 +30,13 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         super().end_headers()
 
+    def translate_path(self, path):
+        """Clean URLs like Cloudflare Pages: /shop -> shop.html (the site links without .html)."""
+        fs_path = super().translate_path(path)
+        if not os.path.splitext(fs_path)[1] and not os.path.isdir(fs_path) and os.path.isfile(fs_path + ".html"):
+            return fs_path + ".html"
+        return fs_path
+
 
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 5173
