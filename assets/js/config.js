@@ -10,8 +10,8 @@ export const CONFIG = Object.freeze({
   social: {
     tiktok: 'https://www.tiktok.com/@shopbarebeauty',
     tiktokHandle: '@shopbarebeauty',
-    instagram: '', // add when the new handle is ready, e.g. 'https://www.instagram.com/handle'
-    instagramHandle: '',
+    instagram: 'https://www.instagram.com/barebeauty_egypt',
+    instagramHandle: '@barebeauty_egypt',
   },
 
   city: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
